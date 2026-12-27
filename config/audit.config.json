@@ -1,0 +1,108 @@
+{
+  "schema": "audit-config/v1",
+  "scope": {
+    "city": "北京市",
+    "district": "朝阳区",
+    "street": "望京街道",
+    "center_hint": "望京街道办事处",
+    "search_radius_m": 1500,
+    "walk_threshold_min": 15,
+    "walk_threshold_options": [15, 10],
+    "elevated_walk_equiv_m": 800,
+    "elevated_walk_is_estimate": true,
+    "gap_threshold_ratio": 0.60,
+    "walk_sampling_pairs_max": 10,
+    "walk_exact_max_pairs": 480,
+    "walk_exact_concurrency": 3,
+    "walk_exact_timeout_ms": 240000,
+    "walk_exact_pair_timeout_ms": 8000,
+    "walk_start_assumption": "上午10:30出发、步行、不绕路",
+    "walk_speed_m_per_min": 72
+  },
+  "weights": {
+    "covered_elderly": 0.50,
+    "reach_rate_15min": 0.30,
+    "equity": 0.15,
+    "overlap_penalty": 0.05
+  },
+  "weight_constraints": {
+    "min": 0.0,
+    "max": 1.0,
+    "sum_normalized_to": 1.0,
+    "presets": {
+      "default": { "covered_elderly": 0.50, "reach_rate_15min": 0.30, "equity": 0.15, "overlap_penalty": 0.05 },
+      "equity_heavy": { "covered_elderly": 0.50, "reach_rate_15min": 0.30, "equity": 0.50, "overlap_penalty": 0.05 }
+    }
+  },
+  "population_chain": [
+    { "source": "七普2020街道级公开汇总", "penalty": 0 },
+    { "source": "朝阳区/北京市统计年鉴公开口径", "penalty": 0, "require_year": true },
+    { "source": "代理指标：居民小区数量×小区户数", "penalty": 0, "label": "估算" }
+  ],
+  "red_lines": [
+    "no_fabricated_numbers",
+    "every_number_has_source_or_estimate_label",
+    "policy_claims_must_mark_pending_verification"
+  ],
+  "amap_capabilities": [
+    "geocode",
+    "regeo",
+    "place_around",
+    "place_text",
+    "direction_walking",
+    "weather",
+    "place_detail"
+  ],
+  "logging": {
+    "fields": ["ts", "tool", "params_hash", "returned", "elapsed_ms", "http_status", "channel", "cached"],
+    "file": "logs/calls.log"
+  },
+  "cost": {
+    "note": "示例参数，待按当地政策与候选点真实报价核实；页面可逐项修改并保存到场地台账，报告与 Word 简报均按同一套公式复算。",
+    "defaults": {
+      "dining_rate": 0.3,
+      "meals_per_person_per_day": 1,
+      "days_per_month": 30,
+      "delivery_share": 0.2,
+      "seat_turns_per_day": 3,
+      "subsidy_per_meal": 5,
+      "capex": 80000,
+      "monthly_rent": 6000,
+      "labor_monthly": 12000,
+      "utilities_monthly": 2000,
+      "food_cost_per_meal": 8,
+      "delivery_cost_per_meal": 3,
+      "seats": 40,
+      "daily_capacity": 120,
+      "meal_price": 15
+    },
+    "ranges": {
+      "dining_rate": [0, 1],
+      "meals_per_person_per_day": [1, 3],
+      "days_per_month": [1, 31],
+      "delivery_share": [0, 1],
+      "seat_turns_per_day": [1, 6],
+      "subsidy_per_meal": [0, 500],
+      "capex": [0, 1000000000],
+      "monthly_rent": [0, 100000000],
+      "labor_monthly": [0, 100000000],
+      "utilities_monthly": [0, 100000000],
+      "food_cost_per_meal": [0, 1000],
+      "delivery_cost_per_meal": [0, 1000],
+      "seats": [0, 100000],
+      "daily_capacity": [0, 1000000],
+      "meal_price": [0, 1000]
+    },
+    "optimizer": {
+      "max_points": 3,
+      "top_n": 3,
+      "default_budget_capex": 200000
+    },
+    "subsidy_policy": {
+      "source": "京民养老发〔2022〕69 号（市级原文；区级细则待核实）",
+      "meal_subsidy_per_day": 5,
+      "operator_subsidy_per_day": 3,
+      "note": "示例参数，待按当地政策核实：基本养老服务对象就餐补贴每人每天 5 元、运营补贴探索每人每天 3 元；本测算默认每餐补贴 5 元（按每天 1 餐折算，未叠加运营补贴）；如当地可叠加或按餐结算，请在页面把补贴标准改为对应金额。"
+    }
+  }
+}

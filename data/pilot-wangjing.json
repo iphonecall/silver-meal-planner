@@ -1,0 +1,1018 @@
+{
+  "schema": "community-dataset/v1",
+  "meta": {
+    "id": "pilot-wangjing",
+    "label": "北京市朝阳区望京街道 · 公开数据底稿",
+    "kind": "public-pilot",
+    "street": "望京街道",
+    "city": "北京市",
+    "district": "朝阳区",
+    "center": [
+      116.47,
+      39.992
+    ],
+    "center_source": "望京街道办事处近似坐标（沿用演示数据集中心点，真实中心由高德地理编码核对）",
+    "updated_at": "2026-12-27",
+    "year": 2025,
+    "is_estimate": true,
+    "estimate_missing_population": true,
+    "population_total_65plus": 19639,
+    "population_total_source": "《民生周刊》2025-11-10《养老从“人找服务”走向“服务找人”》：截至 2025 年，望京街道 65 岁及以上老年人口 19639 人，占户籍总人口 20%；80 岁以上 3738 人，占 3.8%",
+    "proxy_equity_ratio": 0.1903,
+    "proxy_equity_note": "街道 80 岁及以上 3738 人 ÷ 65 岁及以上 19639 人 = 0.1903，作为街道统一代理占比（非社区级分人群数据，来源同上）",
+    "note": "公开来源整理：社区名单、街道老年人口总量、现有助餐点地址与补贴标准来自官方发布与公开报道；社区级老年人口与社区边界未公开，需街道补充。社区老年人口由街道总量按社区周边居民小区 POI 数量占比分摊（估算），页面与报告均标「估算」。",
+    "missing_fields": [
+      "社区级老年人口（分社区真实值）",
+      "社区边界（多边形）",
+      "候选场地权属、面积、租金与可用性",
+      "助餐点营业状态、日供餐量与真实服务人数"
+    ],
+    "population_reference": [
+      {
+        "year": 2025,
+        "scope": "街道",
+        "indicator": "65 岁及以上老年人口",
+        "value": 19639,
+        "unit": "人",
+        "share": 0.2,
+        "source": "《民生周刊》2025-11-10《养老从“人找服务”走向“服务找人”》",
+        "url": "https://paper.people.com.cn/mszk/pc/content/202511/10/content_30115535.html",
+        "is_estimate": false
+      },
+      {
+        "year": 2025,
+        "scope": "街道",
+        "indicator": "80 岁及以上老年人口",
+        "value": 3738,
+        "unit": "人",
+        "share": 0.038,
+        "source": "《民生周刊》2025-11-10《养老从“人找服务”走向“服务找人”》",
+        "url": "https://paper.people.com.cn/mszk/pc/content/202511/10/content_30115535.html",
+        "is_estimate": false
+      },
+      {
+        "year": 2025,
+        "scope": "街道",
+        "indicator": "基本养老服务对象",
+        "value": 1659,
+        "unit": "人",
+        "source": "《民生周刊》2025-11-10《养老从“人找服务”走向“服务找人”》",
+        "url": "https://paper.people.com.cn/mszk/pc/content/202511/10/content_30115535.html",
+        "is_estimate": false,
+        "note": "其中失能 1334 人、重度失能 1071 人；实际常住的基本养老服务对象约 1000 人（人户分离）"
+      },
+      {
+        "year": 2026,
+        "scope": "街道",
+        "indicator": "65 岁及以上老年人口（约）",
+        "value": 20000,
+        "unit": "人",
+        "source": "北京市人民政府网站 2026-05-21《望京街道“四季银龄空间”启动，打造“兜底有保障、活力有舞台”的老年友好社区》",
+        "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260521_4661023.html",
+        "is_estimate": false,
+        "note": "报道表述为“近 2 万人”；其中 80 岁以上 3738 人、失能老人超 1300 人"
+      },
+      {
+        "year": 2024,
+        "scope": "街道",
+        "indicator": "60 岁及以上老年人口",
+        "value": 21300,
+        "unit": "人",
+        "source": "望京街道官方发布（2026 年助餐服务网络报道回顾 2024 年初调研）",
+        "url": "",
+        "is_estimate": false,
+        "note": "报道称辖区 60 岁以上老年人口 2.13 万；口径与 65 岁及以上不同，仅作参考"
+      }
+    ],
+    "service_reference": [
+      {
+        "year": 2025,
+        "indicator": "社区数量",
+        "value": 29,
+        "source": "《民生周刊》2025-11-10：实现 29 个社区全覆盖；社区名单见 communities",
+        "url": "https://paper.people.com.cn/mszk/pc/content/202511/10/content_30115535.html",
+        "is_estimate": false
+      },
+      {
+        "year": 2025,
+        "indicator": "养老驿站",
+        "value": 7,
+        "source": "《民生周刊》2025-11-10：辖区已建立 7 家养老驿站、18 个老年餐桌及助餐点",
+        "url": "https://paper.people.com.cn/mszk/pc/content/202511/10/content_30115535.html",
+        "is_estimate": false
+      },
+      {
+        "year": 2025,
+        "indicator": "老年餐桌及助餐点",
+        "value": 18,
+        "source": "《民生周刊》2025-11-10",
+        "url": "https://paper.people.com.cn/mszk/pc/content/202511/10/content_30115535.html",
+        "is_estimate": false
+      },
+      {
+        "year": 2026,
+        "indicator": "助餐服务网络",
+        "value": "养老服务中心为枢纽、7 个驿站为节点、20 个助餐点为末梢",
+        "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+        "url": "",
+        "is_estimate": false
+      },
+      {
+        "year": 2026,
+        "indicator": "现有助餐点（本底稿收录）",
+        "value": 15,
+        "source": "望京街道官方发布（2026 年助餐服务网络报道）逐点列出的餐桌与助餐点；另有“养老中心社区助餐点（送餐到家）”未单列坐标，覆盖夏都雅园、香宜、圣星、花家地西里三区、阜荣街等社区",
+        "url": "",
+        "is_estimate": true,
+        "note": "官方口径为 7 个驿站 + 20 个助餐点，本底稿只收录公开报道能查到地址的 15 处，其余待街道提供"
+      }
+    ],
+    "subsidy": [
+      {
+        "item": "基本养老服务对象就餐补贴",
+        "standard": "每人每天 5 元，在养老助餐点获取午餐或晚餐时直接扣减（就餐消费额度需超过补贴标准）",
+        "scope": "居家养老基本养老服务对象",
+        "year": 2022,
+        "source": "北京市民政局、市财政局等五部门《关于提升北京市养老助餐服务管理水平的实施意见》（京民养老发〔2022〕69 号）",
+        "url": "https://mzj.beijing.gov.cn/art/2022/3/29/art_10688_1388.html",
+        "is_estimate": false,
+        "note": "市级政策原文条款；街道执行口径与年度变化以区/街道最新细则为准（待核实）"
+      },
+      {
+        "item": "养老助餐点运营补贴",
+        "standard": "探索建立，按实际助餐人数每人每天 3 元；各区统筹确定本区支持政策",
+        "scope": "为本市常住居家养老老年人提供午餐或晚餐助餐服务的养老助餐点",
+        "year": 2022,
+        "source": "《关于提升北京市养老助餐服务管理水平的实施意见》（京民养老发〔2022〕69 号）",
+        "url": "https://mzj.beijing.gov.cn/art/2022/3/29/art_10688_1388.html",
+        "is_estimate": false,
+        "note": "市级文件为“探索建立”，以区级实施细则为准（待核实）"
+      },
+      {
+        "item": "基本养老服务对象与失能情况（补贴测算人数参考）",
+        "standard": "基本养老服务对象 1659 人（其中失能 1334 人、重度失能 1071 人）；实际常住约 1000 人",
+        "scope": "望京街道",
+        "year": 2025,
+        "source": "《民生周刊》2025-11-10",
+        "url": "https://paper.people.com.cn/mszk/pc/content/202511/10/content_30115535.html",
+        "is_estimate": false,
+        "note": "人户分离现象突出；作为补贴测算人数上限参考"
+      }
+    ],
+    "resolved_at": "2026-12-27",
+    "resolved_note": "社区、现有助餐点、候选点的坐标由高德地图 POI 搜索/地理编码解析并标明来源；社区周边居民小区 POI 数量仅作人口分摊权重（估算），不代表真实户数。"
+  },
+  "communities": [
+    {
+      "name": "花家地南里社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.470717,
+        39.979279
+      ],
+      "loc_source": "高德地图 POI 定位：花家地南里（place_text/geocode，2026-12-27）",
+      "proxy_weight": 18,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "南湖中园社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.459849,
+        39.999026
+      ],
+      "loc_source": "高德地图 POI 定位：南湖中园小区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 36,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "圣星社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.462257,
+        39.994887
+      ],
+      "loc_source": "高德地图 POI 定位：圣星社区党委（place_text/geocode，2026-12-27）",
+      "proxy_weight": 43,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "阜荣街社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.480928,
+        39.98784
+      ],
+      "loc_source": "高德地图 POI 定位：阜荣街社区居委会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 32,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "方舟苑社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.464565,
+        39.979668
+      ],
+      "loc_source": "高德地图 POI 定位：方舟苑（place_text/geocode，2026-12-27）",
+      "proxy_weight": 14,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望京西园三区社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.475654,
+        40.000075
+      ],
+      "loc_source": "高德地图 POI 定位：望京西园三区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 27,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望花路东里社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.47341,
+        39.989288
+      ],
+      "loc_source": "高德地图 POI 定位：望花路东里（place_text/geocode，2026-12-27）",
+      "proxy_weight": 50,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望花路西里社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.47221,
+        39.989331
+      ],
+      "loc_source": "高德地图 POI 定位：望花路西里社区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 53,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "宝星社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.479328,
+        39.999708
+      ],
+      "loc_source": "高德地图 POI 定位：宝星社区服务站（place_text/geocode，2026-12-27）",
+      "proxy_weight": 22,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "南湖西园社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.457233,
+        39.998727
+      ],
+      "loc_source": "高德地图 POI 定位：南湖西园社区居委会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 28,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "花家地西里社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.460442,
+        39.988742
+      ],
+      "loc_source": "高德地图 POI 定位：花家地西里（place_text/geocode，2026-12-27）",
+      "proxy_weight": 33,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "夏都雅园社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.465676,
+        39.996256
+      ],
+      "loc_source": "高德地图 POI 定位：北京市朝阳区望京街道夏都雅园社区退役军人服务站（place_text/geocode，2026-12-27）",
+      "proxy_weight": 41,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望京西园四区社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.472532,
+        39.998612
+      ],
+      "loc_source": "高德地图 POI 定位：望京西园四区社区居委会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 28,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "花家地北里社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.465861,
+        39.986147
+      ],
+      "loc_source": "高德地图 POI 定位：花家地北里（place_text/geocode，2026-12-27）",
+      "proxy_weight": 26,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望京东园五区社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.484278,
+        39.999035
+      ],
+      "loc_source": "高德地图 POI 定位：望京东园五区社区居委会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 23,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "世安家园社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.456145,
+        40.001279
+      ],
+      "loc_source": "高德地图 POI 定位：世安家园（place_text/geocode，2026-12-27）",
+      "proxy_weight": 21,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "国风社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.486749,
+        39.995109
+      ],
+      "loc_source": "高德地图 POI 定位：国风社区警务工作室（place_text/geocode，2026-12-27）",
+      "proxy_weight": 18,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望京西园四区南社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.471221,
+        39.996549
+      ],
+      "loc_source": "高德地图 POI 定位：望京西园四区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 33,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "大西洋新城社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.464866,
+        39.992187
+      ],
+      "loc_source": "高德地图 POI 定位：大西洋新城社区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 49,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "花家地西里一区社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.460129,
+        39.98823
+      ],
+      "loc_source": "高德地图 POI 定位：花家地西里一区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 31,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "香宜社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.454013,
+        39.989489
+      ],
+      "loc_source": "高德地图 POI 定位：望京街道香宜社区居委会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 20,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "花家地社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.46994,
+        39.983248
+      ],
+      "loc_source": "高德地图 POI 定位：花家地社区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 29,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "花家地西里三区社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.459446,
+        39.990544
+      ],
+      "loc_source": "高德地图 POI 定位：花家地西里三区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 36,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "南湖西园二区社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.457029,
+        39.996273
+      ],
+      "loc_source": "高德地图 POI 定位：南湖西园二区社区居民委员会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 30,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "南湖东园社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.466125,
+        40.002675
+      ],
+      "loc_source": "高德地图 POI 定位：南湖东园北社区（place_text/geocode，2026-12-27）",
+      "proxy_weight": 36,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "南湖西里社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.455134,
+        39.992824
+      ],
+      "loc_source": "高德地图 POI 定位：南湖西里（place_text/geocode，2026-12-27）",
+      "proxy_weight": 30,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "爽秋路社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.478962,
+        39.984768
+      ],
+      "loc_source": "高德地图 POI 定位：爽秋路社区居委会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 36,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望京园社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.477559,
+        39.990725
+      ],
+      "loc_source": "高德地图 POI 定位：望京园（place_text/geocode，2026-12-27）",
+      "proxy_weight": 40,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    },
+    {
+      "name": "望京西路社区",
+      "source": "望京街道官方发布（2026 年社区名单）；《民生周刊》2025-11-10（29 个社区全覆盖）",
+      "year": 2026,
+      "is_estimate": false,
+      "elderly": null,
+      "households": null,
+      "equity_ratio": null,
+      "boundary": null,
+      "note": "社区名单已核实；社区级老年人口与边界未公开，待街道提供",
+      "loc": [
+        116.456824,
+        39.981805
+      ],
+      "loc_source": "高德地图 POI 定位：望京西路社区居民委员会（place_text/geocode，2026-12-27）",
+      "proxy_weight": 8,
+      "proxy_weight_source": "高德周边搜索：社区定位点 600m 内“居民小区”POI 数量（2026-12-27）"
+    }
+  ],
+  "existing": [
+    {
+      "id": "e1",
+      "name": "望京街道养老服务中心餐桌",
+      "address": "北京市朝阳区望京西路41号梦秀商场西北侧",
+      "type": "养老服务中心餐桌",
+      "serves": [
+        "南湖西里社区",
+        "望京西园二区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实；报道称覆盖的“望京西园二区”不在本次 29 个社区名单内",
+      "loc": [
+        116.456775,
+        39.994749
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区望京西路41号梦秀（geocode，2026-12-27）"
+    },
+    {
+      "id": "e2",
+      "name": "汇晨养老照料中心餐桌",
+      "address": "北京市朝阳区望京东园511号楼",
+      "type": "养老照料中心餐桌",
+      "serves": [
+        "望京东园五区社区",
+        "宝星社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.487721,
+        39.996071
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区望京东园511号楼（geocode，2026-12-27）"
+    },
+    {
+      "id": "e3",
+      "name": "花家地南里驿站餐桌",
+      "address": "北京市朝阳区花家地南里8号楼",
+      "type": "养老驿站餐桌",
+      "serves": [
+        "花家地南里社区",
+        "爽秋路社区",
+        "方舟苑社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.470896,
+        39.9797
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区花家地南里8号楼（geocode，2026-12-27）"
+    },
+    {
+      "id": "e4",
+      "name": "花家地西里驿站餐桌",
+      "address": "北京市朝阳区金隅国际8号楼底商",
+      "type": "养老驿站餐桌",
+      "serves": [
+        "花家地西里社区",
+        "花家地西里一区社区",
+        "望京西路社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "公开报道写“金隅国际8号楼底商”，地图资料另有“望京西路48号院8号楼”记载，门牌与营业状态待实地核对",
+      "loc": [
+        116.457636,
+        39.9866
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区金隅国际8号楼（geocode，2026-12-27）"
+    },
+    {
+      "id": "e5",
+      "name": "望京西园四区驿站餐桌",
+      "address": "北京市朝阳区望京西园417楼地下一层",
+      "type": "养老驿站餐桌",
+      "serves": [
+        "望京西园四区社区",
+        "望京西园四区南社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.474395,
+        40.004173
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区望京西园（geocode，2026-12-27）"
+    },
+    {
+      "id": "e6",
+      "name": "望京西园三区驿站餐桌",
+      "address": "北京市朝阳区望京西园三区304号楼二层",
+      "type": "养老驿站餐桌",
+      "serves": [
+        "望京西园三区社区",
+        "宝星社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "公开报道写 304 号楼二层；地图资料另有 305 号楼二楼记载，门牌与营业状态待实地核对",
+      "loc": [
+        116.475654,
+        40.000075
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区望京西园三区（geocode，2026-12-27）"
+    },
+    {
+      "id": "e7",
+      "name": "世安家园驿站餐桌",
+      "address": "北京市朝阳区世安家园110号楼",
+      "type": "养老驿站餐桌",
+      "serves": [
+        "世安家园社区",
+        "南湖西园社区",
+        "南湖中园社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）；朝阳区政府网站（2025-02 启动）",
+      "year": 2026,
+      "verified": false,
+      "note": "营业状态待核实；朝阳区政府网站报道称 2025 年 2 月启动，辐射周边 3 个社区 3000 多位老人",
+      "loc": [
+        116.455563,
+        40.001621
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区世安家园110号楼（geocode，2026-12-27）"
+    },
+    {
+      "id": "e8",
+      "name": "国风餐桌",
+      "address": "北京市朝阳区国风北京601楼一层8单元底商",
+      "type": "养老驿站餐桌",
+      "serves": [
+        "国风社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.486441,
+        39.994425
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区国风北京（geocode，2026-12-27）"
+    },
+    {
+      "id": "e9",
+      "name": "南湖西园二区（美鑫）助餐点",
+      "address": "北京市朝阳区南湖西园甲205号楼1层底商",
+      "type": "助餐点",
+      "serves": [
+        "南湖西园社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.457115,
+        39.996394
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区南湖西园甲205号楼1层（geocode，2026-12-27）"
+    },
+    {
+      "id": "e10",
+      "name": "南湖西园（源宝合）助餐点",
+      "address": "北京市朝阳区银领国际133号楼北侧",
+      "type": "助餐点",
+      "serves": [
+        "南湖西园社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.455885,
+        40.000147
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区银领国际133号楼（geocode，2026-12-27）"
+    },
+    {
+      "id": "e11",
+      "name": "春风小馆（望京中西医结合医院旁）",
+      "address": "北京市朝阳区湖光中街8号",
+      "type": "社会餐饮合作餐桌",
+      "serves": [
+        "圣星社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.461122,
+        39.996599
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区湖光中街8号（geocode，2026-12-27）"
+    },
+    {
+      "id": "e12",
+      "name": "北控食堂（金百万）",
+      "address": "北京市朝阳区阜荣街15号院3号楼1层底商",
+      "type": "社会餐饮合作餐桌",
+      "serves": [
+        "阜荣街社区",
+        "爽秋路社区",
+        "望京园社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.482066,
+        39.987858
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区阜荣街15号院3号楼（geocode，2026-12-27）"
+    },
+    {
+      "id": "e13",
+      "name": "口福汇餐厅",
+      "address": "北京市朝阳区福码大厦B1层",
+      "type": "社会餐饮合作餐桌",
+      "serves": [
+        "大西洋新城社区",
+        "花家地北里社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.46744,
+        39.994894
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区福码大厦b1号（geocode，2026-12-27）"
+    },
+    {
+      "id": "e14",
+      "name": "南湖东园丽怡酒店餐桌",
+      "address": "北京市朝阳区南湖东园224楼一层小院内",
+      "type": "社会餐饮合作餐桌",
+      "serves": [
+        "南湖东园社区"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.464454,
+        39.998816
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区南湖东园(公交站)224楼（geocode，2026-12-27）"
+    },
+    {
+      "id": "e15",
+      "name": "美团浣熊食堂（望京西园四区）",
+      "address": "北京市朝阳区望京西园四区423号楼",
+      "type": "社会餐饮合作餐桌",
+      "serves": [
+        "全域"
+      ],
+      "source": "望京街道官方发布（2026 年助餐服务网络报道）",
+      "year": 2026,
+      "verified": false,
+      "note": "地址与覆盖社区来自公开报道；营业状态待核实",
+      "loc": [
+        116.468678,
+        39.995483
+      ],
+      "loc_source": "高德地理编码：北京市朝阳区望京西园四区423号楼（geocode，2026-12-27）"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "A",
+      "name": "望花路东里社区居委会",
+      "address": "北京市朝阳区望花路东里社区",
+      "community": "望花路东里社区",
+      "source": "示例候选点：公开助餐覆盖报道未提及的社区之一（社区名单中含该社区），场地条件、权属、面积与可用性待核实",
+      "year": 2026,
+      "verified": false,
+      "loc": [
+        116.472523,
+        39.986733
+      ],
+      "loc_source": "高德地图 POI 定位：望花路东里社区居民委员会（place_text，2026-12-27）"
+    },
+    {
+      "id": "B",
+      "name": "望花路西里社区居委会",
+      "address": "北京市朝阳区望花路西里社区",
+      "community": "望花路西里社区",
+      "source": "示例候选点：公开助餐覆盖报道未提及的社区之一（社区名单中含该社区），场地条件、权属、面积与可用性待核实",
+      "year": 2026,
+      "verified": false,
+      "loc": [
+        116.465708,
+        39.985832
+      ],
+      "loc_source": "高德地图 POI 定位：花家地北里社区居委会（place_text，2026-12-27）"
+    },
+    {
+      "id": "C",
+      "name": "花家地社区居委会",
+      "address": "北京市朝阳区花家地社区",
+      "community": "花家地社区",
+      "source": "示例候选点：公开助餐覆盖报道未提及的社区之一（社区名单中含该社区），场地条件、权属、面积与可用性待核实",
+      "year": 2026,
+      "verified": false,
+      "loc": [
+        116.469938,
+        39.98323
+      ],
+      "loc_source": "高德地图 POI 定位：花家地社区居委会（place_text，2026-12-27）"
+    }
+  ]
+}

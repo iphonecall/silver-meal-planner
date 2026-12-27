@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>银发助餐点规划师 · 街道级「15 分钟助餐圈」覆盖审计</title>
+<meta name="description" content="输入一个街道，生成一份可复算的老年助餐点布局审计报告：覆盖率、缺口社区、候选点排序、改阈值/改权重重算。" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">助</div>
+    <div>
+      <div class="brand-name">银发助餐点规划师</div>
+      <div class="brand-sub">15 分钟助餐圈 · 覆盖审计与补点</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="modeBadge" class="badge demo"><i class="dot"></i>演示模式 · 预演数据</span>
+    <div class="menu-wrap">
+      <button id="btnExportMenu" class="btn btn-ghost btn-sm" type="button" aria-haspopup="true" aria-expanded="false">导出 ▾</button>
+      <div id="exportMenu" class="menu" hidden>
+        <button id="menuExportDoc" class="menu-item" type="button">上会简报（.doc）</button>
+        <button id="menuChecklist" class="menu-item" type="button">现场核查表（.doc）</button>
+        <button id="menuSummary" class="menu-item" type="button">复制上会摘要</button>
+        <button id="menuJson" class="menu-item" type="button">下载报告（.json）</button>
+        <button id="menuPrint" class="menu-item" type="button">打印 / 导出 A4</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="demoBar" class="demo-bar show">
+  <div class="row">
+    <b>预演数据</b>
+    <span>本页老人数、户数、占比均为<b>估算演示值</b>，不是普查数据。</span>
+    <span class="small">切换：</span>
+    <select id="demoSelect">
+      <option value="demo">演示数据</option>
+      <option value="live">实时（高德 Web 服务 API）</option>
+    </select>
+  </div>
+</div>
+
+<main class="workspace">
+
+  <!-- ================= 左栏：结论与决策 ================= -->
+  <div class="panel-left">
+
+    <!-- 仅打印时显示（A4 页眉） -->
+    <div id="printHead" class="print-head">
+      <div class="print-title">银发助餐点规划 · 街道级「15 分钟助餐圈」覆盖审计</div>
+      <div class="print-meta" id="printMeta"></div>
+    </div>
+
+    <!-- 输入（地点 / 阈值 / 数据底座 / 开始审计；其余设置收进「更多设置」） -->
+    <section class="card input-card" id="p1">
+      <div class="form-grid">
+        <div>
+          <label class="fld" for="street">地点 / 街道</label>
+          <div class="street-wrap">
+            <input id="street" class="input" value="望京街道" placeholder="全国任意地点，如 深圳市人才公园" autocomplete="off" />
+            <div id="streetTips" class="tips" hidden></div>
+          </div>
+        </div>
+        <div>
+          <label class="fld" for="threshold">步行阈值</label>
+          <select id="threshold" class="select">
+            <option value="15" selected>15 分钟</option>
+            <option value="10">10 分钟</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld">&nbsp;</label>
+          <button id="btnAudit" class="btn btn-primary" style="width:100%">开始审计</button>
+        </div>
+      </div>
+      <div class="form-grid form-grid-2">
+        <div>
+          <label class="fld" for="datasetSelect">数据底座</label>
+          <select id="datasetSelect" class="select">
+            <option value="">不导入（高德实时 POI 采样点）</option>
+          </select>
+        </div>
+      </div>
+      <div id="datasetMsg" class="cand-msg" hidden></div>
+      <div id="streetHint" class="input-hint" hidden></div>
+
+      <details class="setup-more">
+        <summary>更多设置：步行精度、候选点、数据文件</summary>
+        <div class="setup-more-body">
+          <div class="walk-row">
+            <label class="fld">步行精度</label>
+            <div class="seg" id="walkModeSeg">
+              <label class="seg-opt"><input type="radio" name="walkMode" value="fast" checked /> 快速模式（抽样 ≤10 对）</label>
+              <label class="seg-opt"><input type="radio" name="walkMode" value="exact" /> 精确模式（全部点对调用高德步行）</label>
+            </div>
+            <span id="walkModeNote" class="small muted"></span>
+          </div>
+          <div id="walkProgress" class="walk-progress" hidden>
+            <div class="wp-head">
+              <span id="wpText">—</span>
+              <button id="btnAbortWalk" class="btn btn-ghost btn-sm" type="button">中断</button>
+            </div>
+            <div class="wp-bar"><i id="wpBar"></i></div>
+            <p id="wpNote" class="small muted"></p>
+          </div>
+          <div class="data-actions row" style="margin-top:8px">
+            <span class="fld" style="margin:0">数据文件</span>
+            <button id="btnImportData" class="btn btn-ghost btn-sm" type="button">导入 JSON</button>
+            <input id="fileImport" type="file" accept=".json,application/json" hidden />
+            <button id="btnDataTemplate" class="btn btn-ghost btn-sm" type="button" title="下载可录入模板：社区名单已列出，待补字段留空">下载录入模板</button>
+          </div>
+          <div class="cand-wrap">
+            <label class="fld">候选点（取消勾选 → 排序与地图跟着变；打星为当前第 1 名）</label>
+            <div id="candList" class="chips"></div>
+            <div class="venue-bar">
+              <label class="small"><input type="checkbox" id="onlyVerified" /> 仅已核实且无障碍/消防通过的候选点参与排序</label>
+            </div>
+            <div class="cand-add">
+              <div class="street-wrap">
+                <input id="candAddr" class="input" placeholder="自定义候选点：输入地址，如 望京西园三区社区居委会" autocomplete="off" />
+                <div id="candTips" class="tips" hidden></div>
+              </div>
+              <button id="btnAddCand" class="btn btn-ghost btn-sm" type="button">查找加入</button>
+              <button id="btnPickMap" class="btn btn-ghost btn-sm" type="button" title="在地图上点一下，把该位置加入候选点">地图选点</button>
+            </div>
+            <div id="candMsg" class="cand-msg" hidden></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 一句话结论 -->
+    <section class="result-head">
+      <div class="street-line">审计对象 <b id="curStreet">望京街道</b><span class="sep">·</span>步行 <b id="thrText">15</b> 分钟</div>
+      <p id="oneLiner" class="one-liner">— 加载中 —</p>
+      <div class="meta-line"><span id="genAt"></span><span id="summaryNote"></span></div>
+    </section>
+
+    <!-- 核心数字（3 个） -->
+    <div class="kpis" id="p2">
+      <div class="kpi">
+        <div class="k">现状覆盖率<span class="tag-est">估算</span></div>
+        <div class="v" id="kpiCov">—</div>
+        <div class="sub">步行内可达的估算老人 ÷ 全街道估算老人</div>
+      </div>
+      <div class="kpi">
+        <div class="k" id="kpiGapLabel">缺口社区</div>
+        <div class="v" id="kpiGap">—</div>
+        <div class="sub">覆盖率 &lt; 60% 或步行不可达</div>
+      </div>
+      <div class="kpi accent">
+        <div class="k">首选补点新增覆盖</div>
+        <div class="v" id="kpiDelta">—</div>
+        <div class="sub" id="kpiTopName">Δ 覆盖（可复算）</div>
+      </div>
+    </div>
+
+    <!-- 卡 1：补在哪（预算内推荐组合 + 换方案 + 预算） -->
+    <section class="card decide-card" id="cardWhere">
+      <div class="row between">
+        <h2>补在哪</h2>
+        <span class="small muted">预算内枚举 1–3 点组合</span>
+      </div>
+      <div id="schemeMain"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnSwitchScheme" class="btn btn-ghost btn-sm" type="button">换方案</button>
+        <span id="schemeCount" class="small muted"></span>
+      </div>
+      <div class="row budget-row" style="margin-top:8px">
+        <label class="small" for="budgetInput">改造投入预算（元）</label>
+        <input id="budgetInput" class="input input-sm" type="number" min="0" step="10000" style="width:130px" />
+        <button id="btnBudgetApply" class="btn btn-ghost btn-sm" type="button">按预算重算</button>
+        <span id="budgetNote" class="small muted"></span>
+      </div>
+      <div id="whereNotes" class="small muted" style="margin-top:6px"></div>
+    </section>
+
+    <!-- 卡 2：花多少钱（4 个数字 + 调参数展开 6 个假设） -->
+    <section class="card decide-card cost-card" id="pCost">
+      <div class="row between">
+        <h2>花多少钱<span class="tag-est">示例参数·估算</span></h2>
+        <span class="small muted" id="costPolicyNote">—</span>
+      </div>
+      <div class="cost-kpis" id="costKpis"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnToggleCostForm" class="btn btn-ghost btn-sm" type="button">调参数</button>
+        <button id="btnCostReset" class="btn btn-ghost btn-sm" type="button">恢复配置示例参数</button>
+        <span id="costSavedNote" class="small muted"></span>
+      </div>
+      <div id="costFormWrap" hidden>
+        <p id="costNote" class="small muted" style="margin:8px 0 6px"></p>
+        <div id="costAssumptions" class="cost-form"></div>
+      </div>
+      <details class="fold">
+        <summary>成本明细表、公式与假设说明（可复算）</summary>
+        <div class="fold-body">
+          <div class="table-wrap" style="margin-top:8px">
+            <table id="costTable">
+              <thead>
+                <tr>
+                  <th>候选点</th><th class="num">覆盖老人</th><th class="num">日需求（份）</th><th class="num">改造投入</th>
+                  <th class="num">月总成本</th><th class="num">每餐成本</th><th class="num">盈亏平衡补贴</th><th class="num">补贴缺口</th>
+                  <th class="num">每新增老人月成本</th><th class="num">供餐/餐位</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="costTableNote" class="small muted" style="margin:6px 0 0"></p>
+          <div id="costDetail" class="cost-detail"></div>
+          <div id="costFormulas"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 卡 3：还缺什么核实 -->
+    <section class="card decide-card" id="cardVerify">
+      <div class="row between">
+        <h2>还缺什么核实<span class="tag-est">默认未核实</span></h2>
+      </div>
+      <p id="verifySummary" class="small" style="margin:0 0 4px"></p>
+      <div id="verifyNotes" class="small muted"></div>
+      <div id="venueSummary" class="small muted" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnGoVerify" class="btn btn-primary btn-sm" type="button">去核查</button>
+        <button id="btnChecklist" class="btn btn-ghost btn-sm" type="button" title="导出可打印/可下载的现场核查表（现有助餐点待核实清单 + 候选点现场核查项）">导出核查表</button>
+      </div>
+    </section>
+
+    <!-- 折叠 1：上会建议全文 -->
+    <details class="card fold-section advice-card" id="pAdvice">
+      <summary>上会建议全文（3 条建议 + 2 条风险）</summary>
+      <div class="fold-content">
+        <div class="row between">
+          <h2>上会建议与风险</h2>
+          <span id="adviceBy" class="small muted">—</span>
+        </div>
+        <div id="adviceList" class="advice-list"></div>
+        <div id="riskList" class="risk-list"></div>
+        <p id="adviceNote" class="advice-note"></p>
+      </div>
+    </details>
+
+    <!-- 折叠 2：缺口社区 -->
+    <details class="card fold-section" id="p4">
+      <summary id="gapFoldSummary">缺口社区明细</summary>
+      <div class="fold-content">
+        <div class="row between">
+          <h2>缺口社区</h2>
+          <span class="small muted">点一行可在地图定位；未导入社区数据时按采样点逐行显示</span>
+        </div>
+        <div class="table-wrap">
+          <table id="gapTable">
+            <thead><tr><th>社区 / 采样点</th><th>现有助餐点</th><th>缺口原因</th><th>优先级</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details class="fold">
+          <summary>覆盖率怎么算的</summary>
+          <div class="fold-body">
+            <p class="small muted">覆盖率 = 步行阈值内可达的估算老人 ÷ 全街道估算老人（<code id="covFormula">Σ_{s∈S_15} P_s / Σ_{s∈S} P_s</code>）</p>
+            <div class="mini-grid">
+              <div>可达估算老人 <b id="covNum">—</b></div>
+              <div>全街道估算老人 <b id="covDen">—</b></div>
+              <div>覆盖率 <b id="covVal">—</b></div>
+              <div>缺口阈值 <b id="covGapT">60%</b></div>
+            </div>
+            <p class="small muted" id="covSrc">—</p>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <!-- 折叠 3：候选排序明细（含排序偏好） -->
+    <details class="card fold-section" id="p5">
+      <summary>候选排序明细（点开看排名、权重与理由）</summary>
+      <div class="fold-content">
+        <div class="row between">
+          <h2>补哪个点 · 排序</h2>
+          <span class="small muted">点一行可在地图定位</span>
+        </div>
+        <details class="fold">
+          <summary>排序偏好（默认均衡）</summary>
+          <div class="fold-body">
+            <div class="sliders" id="sliders">
+              <div class="sl">
+                <div class="sl-top"><span>覆盖老人</span><span class="sl-val" id="wv-covered_elderly">0.50</span></div>
+                <input type="range" id="w-covered_elderly" min="0" max="1" step="0.05" value="0.5" />
+              </div>
+              <div class="sl">
+                <div class="sl-top"><span>15 分钟可达率</span><span class="sl-val" id="wv-reach_rate_15min">0.30</span></div>
+                <input type="range" id="w-reach_rate_15min" min="0" max="1" step="0.05" value="0.3" />
+              </div>
+              <div class="sl">
+                <div class="sl-top"><span>公平性</span><span class="sl-val" id="wv-equity">0.15</span></div>
+                <input type="range" id="w-equity" min="0" max="1" step="0.05" value="0.15" />
+              </div>
+              <div class="sl">
+                <div class="sl-top"><span>重叠惩罚</span><span class="sl-val" id="wv-overlap_penalty">0.05</span></div>
+                <input type="range" id="w-overlap_penalty" min="0" max="0.5" step="0.05" value="0.05" />
+              </div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn btn-gold btn-sm" id="btnEquityPreset">公平优先</button>
+              <button class="btn btn-ghost btn-sm" id="btnReset">恢复均衡（默认）</button>
+              <span id="normNote" class="small muted"></span>
+            </div>
+          </div>
+        </details>
+        <div id="jointBox" class="joint-box" hidden></div>
+        <div class="table-wrap" style="margin-top:10px">
+          <table id="candTable">
+            <thead>
+              <tr>
+                <th>排名</th><th>候选点</th><th class="num">覆盖老人<span class="tag-est">估算</span></th>
+                <th class="num">可达率</th><th class="num">公平性</th><th class="num">综合分</th><th class="num">新增覆盖</th>
+                <th class="num">成本效果<span class="tag-est">估算</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details class="fold">
+          <summary>基准对比与排第一的理由</summary>
+          <div class="fold-body">
+            <div class="table-wrap">
+              <table id="benchTable">
+                <thead><tr><th>候选点</th><th class="num">现状覆盖率</th><th class="num">加入后覆盖率</th><th class="num">Δ 百分点</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div id="whyBox" class="note" style="margin-top:10px"></div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <!-- 折叠 4：15 分钟 vs 10 分钟对比 -->
+    <details class="card fold-section compare-card" id="pCompare">
+      <summary>15 分钟 vs 10 分钟对比</summary>
+      <div class="fold-content">
+        <div class="row between">
+          <h2>15 分钟 vs 10 分钟</h2>
+          <span class="small muted">同一份数据，只改步行阈值重算</span>
+        </div>
+        <div class="table-wrap">
+          <table id="compareTable" class="compare-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="compareNote" class="small muted" style="margin:8px 0 0"></p>
+      </div>
+    </details>
+
+    <!-- 折叠 5：数据来源与调用日志（可信度、数据底座、口径与日志入口） -->
+    <details class="card fold-section" id="pSources">
+      <summary>数据来源与调用日志（可信度、口径、日志）</summary>
+      <div class="fold-content">
+        <!-- 数据可信度 -->
+        <section class="cred-card" id="credCard" aria-live="polite">
+          <div class="cred-head">
+            <span class="cred-title">这份结论有多可靠</span>
+            <span id="credTiming" class="small muted"></span>
+          </div>
+          <div class="cred-stats">
+            <div class="cred-stat"><span class="k">现有助餐点</span><b id="credExisting">—</b></div>
+            <div class="cred-stat"><span class="k">采样点</span><b id="credSamples">—</b></div>
+            <div class="cred-stat"><span class="k">真实步行对数</span><b id="credWalk">—</b></div>
+            <div class="cred-stat"><span class="k">步行近似占比</span><b id="credApprox">—</b></div>
+          </div>
+          <ul id="credWarnings" class="cred-warnings"></ul>
+          <p id="credNote" class="cred-note"></p>
+        </section>
+
+        <!-- 数据底座摘要（选择/导入社区数据后出现） -->
+        <section class="data-card" id="pData" hidden>
+          <div class="row between">
+            <h3>数据底座</h3>
+            <span id="dataQualityTag" class="small muted"></span>
+          </div>
+          <p id="dataSummary" class="small" style="margin:0"></p>
+          <div id="dataPending" class="data-pending" hidden></div>
+          <div class="row" style="margin-top:8px">
+            <button id="btnDataInfo" class="btn btn-ghost btn-sm" type="button">数据说明</button>
+            <button id="btnDataInfo2" class="btn btn-ghost btn-sm" type="button">查看来源与待补清单</button>
+          </div>
+        </section>
+
+        <div class="row" style="margin-top:10px">
+          <button id="btnEvidence" class="btn btn-ghost btn-sm" type="button">调用日志与口径</button>
+        </div>
+      </div>
+    </details>
+
+    <footer class="foot">
+      <p id="kpiMode"></p>
+    </footer>
+  </div>
+
+  <!-- ================= 右栏：常驻地图 ================= -->
+  <div class="panel-right" id="p3">
+    <div class="map-shell">
+      <div id="map"></div>
+      <div id="mapFallback" class="map-fallback" style="padding:16px">
+        <div class="note">未配置高德 JS API Key（<code>AMAP_JS_KEY</code>），地图改为「坐标散点示意图」；填入 Key 后自动加载真实地图。</div>
+      </div>
+      <div class="map-layers-menu">
+        <button id="btnMapLayers" class="btn btn-ghost btn-sm map-layers-btn" type="button" aria-haspopup="true" aria-expanded="false">图层 ▾</button>
+        <div id="mapLayersPop" class="map-layers-pop" hidden>
+          <div class="layers">
+            <label><input type="checkbox" id="lyExisting" checked> 现有助餐点</label>
+            <label><input type="checkbox" id="lySampling" checked> 采样点</label>
+            <label><input type="checkbox" id="lyCandidates" checked> 候选点</label>
+            <label><input type="checkbox" id="lyHull" checked> 覆盖包络</label>
+          </div>
+          <div class="small muted" style="margin-top:6px">覆盖圈为可达点包络近似，非实测等时圈</div>
+        </div>
+      </div>
+      <div class="map-legend">
+        <span class="lg"><i style="background:#1B5E4A"></i>现有助餐点</span>
+        <span class="lg"><i style="background:#D97706"></i>候选点</span>
+        <span class="lg"><i style="background:#C99A3D"></i>可达采样点</span>
+        <span class="lg"><i style="background:#B0392B"></i>缺口采样点</span>
+        <span class="lg"><i class="sq" style="background:rgba(27,94,74,.28)"></i><span id="legendThr">15 分钟近似覆盖</span></span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ================= 证据抽屉：调用日志 / 口径（默认不占主界面） ================= -->
+<div id="evidenceModal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="tabs">
+        <button class="tab on" data-tab="log">高德能力调用日志</button>
+        <button class="tab" data-tab="method">数据口径与局限</button>
+        <button class="tab" data-tab="data">数据底座与来源</button>
+        <button class="tab" data-tab="spec">报告规范与导出</button>
+      </div>
+      <button id="btnCloseModal" class="btn btn-ghost btn-sm">关闭</button>
+    </div>
+
+    <div id="tab-log" class="tab-panel">
+      <div class="row between" style="margin-bottom:8px">
+        <span class="small muted">每次调用一行：时间 / 工具 / 参数摘要 / 返回条数 / 耗时 / HTTP / 通道 / 是否缓存。</span>
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" id="btnLogRefresh">刷新</button>
+          <a class="btn btn-ghost btn-sm" href="/api/calls?format=csv" target="_blank" rel="noopener">导出 CSV</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="logTable">
+          <thead><tr><th>时间</th><th>工具</th><th>参数摘要</th><th class="num">返回条数</th><th class="num">耗时 ms</th><th class="num">HTTP</th><th>通道</th><th>缓存</th><th>备注</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small muted" id="logSummary" style="margin-top:8px"></p>
+    </div>
+
+    <div id="tab-method" class="tab-panel" hidden>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:15px">人口口径（三档降级链）</h3>
+          <ol class="small" style="margin-top:4px; padding-left:18px">
+            <li><b>七普 2020 街道/社区级公开汇总</b>（能拿到才用）</li>
+            <li>区 / 市统计年鉴公开口径（注明年份）</li>
+            <li><b>代理指标</b>：居民小区数量 / 小区户数 × 户均人口(2.4) × 老龄化率(0.25)</li>
+          </ol>
+          <p class="small muted">任何数字都写成「估算口径 + 公式 + 来源年份」；没有来源就不写。</p>
+        </div>
+        <div>
+          <h3 style="font-size:15px">步行与阈值</h3>
+          <p class="small">可达 = 步行 <b>duration ≤ 阈值</b>（15/10 分钟）；假设 <b>上午 10:30 出发、步行、不绕路</b>；<b>15 分钟 ≈ 800 m 是换算不是实测</b>。快速模式每次实时审计最多抽样 10 对步行路径（覆盖不同采样点与最近的现有助餐点 / 候选点），其余用直线距离×1.3 近似；精确模式对「全部采样点 × 现有/候选点」调用高德步行路径（并发受限、按坐标缓存、可中断续用），目标近似占比 ≤10%，超时 / 额度受限 / 中断会停下并标出原因与剩余近似。结论旁会标出真实对数与近似占比。</p>
+          <p class="small">数据底座：可下拉选择内置试点（望京街道公开数据底稿）或导入 <code>community-dataset/v1</code> JSON，逐社区计算覆盖率 / 缺口 / 优先级；每个字段带来源、年份、真实或估算标签，缺坐标 / 人口的社区进入待补清单。</p>
+          <p class="small">缺口判定：覆盖率 &lt; <b>60%</b> 或阈值内不可达。公平性 = 特殊困难老年人（民发〔2023〕58 号口径）占比 —— 实时模式没有分人群数据，用采样点类型 + 距中心距离构造 0.12–0.28 的代理占比（标估算）；数据底座用街道统一代理值时，报告会说明公平性项不区分社区。</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:15px">按容量分配与预算组合</h3>
+          <p class="small">每个采样点按「就餐率 × 每人每天餐次」折算日需求，在步行阈值内按步行时间从近到远分到现有助餐点与候选点：一个点装满后余量顺延到下一个可达点，所有可达点都装不下记为「未服务」。现有助餐点没填餐位数按未知（不设上限）并标注；填了按「餐位数 × 日翻台次数」。成本按分到的餐数计算，与按距离覆盖分开显示。</p>
+          <p class="small">预算内选组合：候选点最多 12 个，枚举 1–3 点全部组合，只保留改造投入之和不超过预算的组合，选「容量内新增服务老人」最多的；并列时依次比按距离新增覆盖、月总成本、改造投入，仍并列按 id 字典序。</p>
+          <h3 style="font-size:15px">降级链</h3>
+          <p class="small"><code>MCP → Web 服务 API → 缓存 → 演示模式（页面黄条标注「预演数据」）</code>。步行超时 → 直线距离 × 1.3 绕行系数近似（标「近似」）。</p>
+          <h3 style="font-size:15px">换城市是否成立</h3>
+          <p class="small">成立但要换数据：POI 类别 / 路网 / 步行路径三层城市无关；<b>不成立</b>的条件 = 该城市步行路径不开放，或人口口径拿不到（那时只做可达性、不做覆盖人数）。</p>
+        </div>
+        <div>
+          <h3 style="font-size:15px">局限（主动暴露）</h3>
+          <ul class="small" style="margin-top:4px; padding-left:18px">
+            <li>老人数是<b>公开口径的估算</b>（给公式与来源）</li>
+            <li>步行是模型路网，<b>未考虑坡道 / 无障碍</b></li>
+            <li>助餐点是否在营业需人工核对</li>
+            <li>未接入真实运营数据；政策类引用标「待核实原文」</li>
+          </ul>
+          <p class="small muted">政策原文：民发〔2023〕58 号《积极发展老年助餐服务行动方案》「综合考虑辖区内老年人口规模、助餐服务需求、服务半径等因素」。</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" id="btnJson">复制报告 JSON</button>
+        <button class="btn btn-ghost btn-sm" id="btnGapCopy">复制缺口清单表格</button>
+        <span class="small muted" id="copyNote"></span>
+      </div>
+    </div>
+
+    <div id="tab-data" class="tab-panel" hidden>
+      <div id="dataPanelBody"><p class="small muted">当前未使用数据底座。在输入区下拉选择内置试点数据，或导入 JSON 文件后，这里会列出字段来源、待补清单与补贴标准。</p></div>
+    </div>
+
+    <div id="tab-spec" class="tab-panel" hidden>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:15px">目标用户拿到什么</h3>
+          <p class="small">街道 / 民政经办人员和社区规划者要的不是一堆图表，而是一份<b>能直接上会、数字可追溯、口径可复算</b>的补点材料：先看结论和覆盖率，再看缺口在哪、候选点怎么排序、按 15 / 10 分钟标准各是什么结果。</p>
+          <ul class="small spec-list">
+            <li><b>上会简报（.doc）</b>：Word / WPS 直接打开，含结论、建议与风险、阈值对比、缺口表、候选排序、推荐组合与口径说明。</li>
+            <li><b>现场核查表（.doc）</b>：现有助餐点待核实清单与候选点现场核查项，可直接打印。</li>
+            <li><b>A4 打印 / PDF</b>：浏览器打印的一页纸版式，适合贴进汇报材料。</li>
+            <li><b>上会摘要（文本）</b>：一键复制，贴进会议通知或邮件。</li>
+            <li><b>结构化报告（.json）</b>：<code>audit-report/v1</code>，用于系统对接、复核或归档。</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:15px">文件规范（audit-report/v1）</h3>
+          <ul class="small spec-list">
+            <li><b>身份</b>：<code>schema</code> 固定为 <code>audit-report/v1</code>；<code>meta</code> 记录审计对象、半径、阈值、模式（实时 / 演示）、生成时间与耗时。</li>
+            <li><b>数字</b>：每个数字带来源或「估算」标签；老人数为估算，不冒充足普查数据；覆盖率、缺口阈值、权重与公式同时给出。</li>
+            <li><b>可复算</b>：<code>coverage.value</code>、<code>candidates[].metrics</code>、<code>joint</code>、<code>compare.rows</code>、<code>cost.allocation</code>、<code>cost.optimizer</code> 均可由公式和参数重算。</li>
+            <li><b>可信度</b>：<code>credibility</code> 写明真实步行对数、近似占比与警告；<code>limitations</code> 列明局限。</li>
+            <li><b>建议</b>：<code>advice</code> 含 3 条建议 + 2 条风险，并标注 <code>by</code>（模板 / 大模型）；大模型只组织语言，不得新增数字。</li>
+            <li><b>命名</b>：<code>助餐点覆盖审计_&lt;街道&gt;_&lt;YYYY-MM-DD&gt;.doc / .json</code>。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="note small"><b>大模型能不能直接给最终结果？</b> 不能。数字、排序、对比和文件由确定性代码计算生成；大模型只把已算事实组织成通顺的上会语言，并要通过 JSON 结构校验和「数字白名单」校验（出现报告外数字就退回模板）。报告里始终保留生成方式 <code>by</code>，便于复核。</div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary btn-sm" id="btnDownloadDoc">下载上会简报（.doc）</button>
+        <button class="btn btn-ghost btn-sm" id="btnDownloadJson">下载报告（.json）</button>
+        <button class="btn btn-ghost btn-sm" onclick="window.print()">打印 / 导出 A4</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 核查弹窗（阶段 3/4）：候选点与现有助餐点两个页签 + 行内展开核查表单 -->
+<div id="venueModal" class="modal" hidden>
+  <div class="modal-card" style="width:min(980px,100%)">
+    <div class="modal-head">
+      <div class="tabs">
+        <button class="vtab on" data-vtab="candidate" type="button">候选点场地</button>
+        <button class="vtab" data-vtab="existing" type="button">现有助餐点</button>
+      </div>
+      <button id="btnCloseVenue" class="btn btn-ghost btn-sm" type="button">关闭</button>
+    </div>
+    <div class="modal-body">
+      <div class="row between" style="margin-bottom:8px">
+        <span class="small muted">点表里「核查」填写并保存（刷新后仍在）；两个页签切换候选点与现有助餐点。</span>
+      </div>
+      <div id="vpanel-candidate" class="vpanel">
+        <div class="table-wrap">
+          <table id="venueCandTable">
+            <thead><tr><th>候选点</th><th>场地类型</th><th class="num">面积（㎡）</th><th>产权 / 出租方</th><th>可用时间</th><th>无障碍</th><th>消防</th><th>核实状态</th><th>可参评</th><th>操作</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="vpanel-existing" class="vpanel" hidden>
+        <div class="table-wrap">
+          <table id="existingVenueTable">
+            <thead><tr><th>名称</th><th>地址</th><th>营业状态</th><th class="num">餐位数</th><th>运营方</th><th>核实状态</th><th>核实时间</th><th>操作</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="venueEditWrap" class="venue-edit" hidden>
+        <div class="row between">
+          <b id="venueModalTitle" style="font-size:13px">核查填写</b>
+          <button id="btnCloseVenueEdit" class="btn btn-ghost btn-sm" type="button">收起填写</button>
+        </div>
+        <div id="venueForm"></div>
+        <div id="venueFormMsg" class="cand-msg" hidden></div>
+        <div class="row" style="margin-top:10px">
+          <button id="btnSaveVenue" class="btn btn-primary btn-sm" type="button">保存并重算</button>
+          <span class="small muted">保存到本街道场地台账（服务端 data/venue-ledger.json），刷新后仍在；自动抓取的 POI 默认未核实。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 剪贴板不可用时的兜底：弹出已选中的文本，手动 Ctrl+C -->
+<div id="copyModal" class="modal" hidden>
+  <div class="modal-card" style="width:min(720px,100%)">
+    <div class="modal-head">
+      <b style="font-size:13px">浏览器不允许自动写入剪贴板，请按 Ctrl+C 复制下面的内容</b>
+      <button id="btnCloseCopy" class="btn btn-ghost btn-sm">关闭</button>
+    </div>
+    <div class="tab-panel">
+      <textarea id="copyArea" class="copy-area" rows="16" readonly></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="btnSelectCopy" class="btn btn-ghost btn-sm">全选</button>
+        <span class="small muted">内容已自动选中，直接按 Ctrl+C（Mac 为 ⌘C）即可</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/jsapi-config.js"></script>
+<script>
+/* 在加载高德 JS API 之前设置安全密钥（官方文档：securityJsCode 必须在脚本加载之前） */
+window._AMapSecurityConfig = { securityJsCode: (window.__AMAP_CFG__ && window.__AMAP_CFG__.securityCode) || '' };
+if (window.__AMAP_CFG__ && window.__AMAP_CFG__.hasJs) {
+  var s = document.createElement('script');
+  s.src = 'https://webapi.amap.com/maps?v=2.0&key=' + encodeURIComponent(window.__AMAP_CFG__.jsKey);
+  s.async = true;
+  document.head.appendChild(s);
+}
+</script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.env
+node_modules/
+logs/*.log
+data/cache_*.json
+.DS_Store
+npm-debug.log*
+*.local
+
+# 运行时生成数据（不提交）
+data/venue-ledger.json
+data/walk-cache.json
+
+# 界面简化前的旧截图（不提交）
+docs/screenshots/

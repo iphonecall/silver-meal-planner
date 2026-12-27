@@ -1,0 +1,27 @@
+{
+  "name": "silver-meal-planner",
+  "version": "1.0.0",
+  "description": "银发助餐点规划师 — 街道级老年助餐点「15 分钟助餐圈」覆盖审计与补点选址（B 类 · 使用高德 AI 能力的应用）",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/scoring.test.js",
+    "audit:cli": "node src/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "keywords": [
+    "amap",
+    "mcp",
+    "accessibility",
+    "elderly-care",
+    "spatial-audit"
+  ],
+  "license": "MIT"
+}
